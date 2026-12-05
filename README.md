@@ -108,9 +108,9 @@ The Vite synchronous example also requires `Uint8Array.fromBase64()`
 
 ## Development
 
-Use Rust 1.100.1 (stable) with the `wasm32-unknown-unknown` target and the
-`rustfmt` and `clippy` components, wasm-pack 0.15.1, WASI SDK 34, Node.js,
-and Deno. Set `CC_wasm32_unknown_unknown` to the WASI SDK's `bin/clang`.
+Use rustup to select the toolchain specified in `rust-toolchain.toml`.
+Also install wasm-pack 0.15.1, WASI SDK 34, Node.js, and Deno. Set
+`CC_wasm32_unknown_unknown` to the WASI SDK's `bin/clang`.
 
 ```sh
 cargo fmt --check

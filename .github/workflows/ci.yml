@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,3 +39,12 @@ jobs:
       - run: npm ci
       - run: npm run test:install-browsers -- --with-deps
       - run: npm test
+      - name: Pack release
+        if: inputs.publish
+        run: npm pack ./pkg --pack-destination "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v7.0.2
+        if: inputs.publish
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/*.tgz
+          if-no-files-found: error

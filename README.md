@@ -18,6 +18,8 @@ or a browser import map.
 
 ## Usage
 
+### Asynchronous initialization
+
 In a browser or module Web Worker, the default initializer fetches the WASM
 relative to the JavaScript module.
 
@@ -29,18 +31,10 @@ const event = JSON.parse(message);
 const valid = verify(event);
 ```
 
-In a Vite project, import the WASM file as a URL and pass it to the
-initializer:
+<details>
+<summary>Node.js / Deno</summary>
 
-```ts
-import init, { verify } from "@nostter/nostr-verify";
-import wasmUrl from "@nostter/nostr-verify/nostr_verify_bg.wasm?url";
-
-await init({ module_or_path: wasmUrl });
-```
-
-In a Node.js or Deno project with the package installed locally through npm,
-read the WASM file explicitly. Pass the bytes to the initializer.
+Read the WASM file explicitly and pass its bytes to the initializer.
 
 ```js
 import { readFile } from "node:fs/promises";
@@ -54,8 +48,11 @@ await init({ module_or_path: await readFile(wasm) });
 const valid = verify(event);
 ```
 
-If you already have the WASM bytes or a compiled `WebAssembly.Module`, use
-the synchronous initializer instead.
+</details>
+
+### Synchronous initialization
+
+Pass WASM bytes or a compiled `WebAssembly.Module` to the initializer.
 
 ```js
 import { initSync, verify } from "@nostter/nostr-verify";
@@ -63,6 +60,32 @@ import { initSync, verify } from "@nostter/nostr-verify";
 initSync({ module: wasmBytes });
 const valid = verify(event);
 ```
+
+<details>
+<summary>Vite</summary>
+
+Configure Vite to treat WASM files as assets:
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+
+export default defineConfig({ assetsInclude: ["**/*.wasm"] });
+```
+
+The inline import embeds the WASM in JavaScript, so no separate WASM fetch is
+needed at runtime.
+
+```ts
+import { initSync, verify } from "@nostter/nostr-verify";
+import wasmDataUrl from "@nostter/nostr-verify/nostr_verify_bg.wasm?inline";
+
+const wasmBytes = Uint8Array.fromBase64(wasmDataUrl.split(",")[1]);
+initSync({ module: wasmBytes });
+const valid = verify(event);
+```
+
+</details>
 
 Call either initializer before calling `verify`.
 

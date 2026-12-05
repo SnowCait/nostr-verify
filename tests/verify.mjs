@@ -10,6 +10,7 @@ export function checkEvents(verify) {
   const cases = [
     ...Object.entries(inputs).map(([name, event]) => [name, event, true]),
     ...Object.entries(compatibility).map(([name, event]) => [name, event, accepted.includes(name)]),
+    ["changedContent", { ...inputs.short, content: "changed content" }, false],
     ["extra", { ...inputs.short, extra: { ignored: true } }, true],
     ["null", null, false],
     ["array", [], false],

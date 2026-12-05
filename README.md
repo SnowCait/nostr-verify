@@ -88,7 +88,7 @@ using Playwright on macOS. Safari itself has yet to be tested.
 
 ## Development
 
-Use Rust nightly 2026-12-04 with the `wasm32-unknown-unknown` target and the
+Use Rust 1.100.1 (stable) with the `wasm32-unknown-unknown` target and the
 `rustfmt` and `clippy` components, wasm-pack 0.15.1, WASI SDK 34, Node.js,
 and Deno. Set `CC_wasm32_unknown_unknown` to the WASI SDK's `bin/clang`.
 

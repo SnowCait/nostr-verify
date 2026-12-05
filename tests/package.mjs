@@ -59,7 +59,7 @@ try {
   // Serve the installed files with their actual module paths and WASM MIME type.
   const mime = {
     ".js": "text/javascript", ".mjs": "text/javascript",
-    ".json": "application/json", ".wasm": "application/wasm",
+    ".wasm": "application/wasm",
   };
   const server = createServer((request, response) => {
     const { pathname } = new URL(request.url, "http://localhost");
@@ -96,13 +96,11 @@ try {
           checkEvents(verify);
         });
         for (const mode of ["async", "sync"]) {
-          const worker = page.waitForEvent("worker");
-          const result = page.evaluate((mode) => new Promise((resolve, reject) => {
+          const outcome = await page.evaluate((mode) => new Promise((resolve, reject) => {
             const worker = new Worker(`./worker.mjs?mode=${mode}`, { type: "module" });
             worker.onmessage = ({ data }) => { worker.terminate(); resolve(data); };
             worker.onerror = ({ message }) => { worker.terminate(); reject(new Error(message)); };
           }), mode);
-          const [, outcome] = await Promise.all([worker, result]);
           assert.equal(outcome, "ok", `${name} module Worker (${mode}): ${outcome}`);
         }
         console.log(name, browser.version());

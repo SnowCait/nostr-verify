@@ -23,8 +23,8 @@ jobs:
           deno-version: 2.9.6
       - name: Install Rust and WASM build tools
         run: |
-          rustup toolchain install nightly-2026-12-04 --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
-          rustup override set nightly-2026-12-04
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+          rustup override set 1.100.1
           curl -fsSL https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz | tar xz -C "$RUNNER_TEMP"
           curl -fsSL https://github.com/wasm-bindgen/wasm-pack/releases/download/v0.15.1/wasm-pack-v0.15.1-x86_64-unknown-linux-musl.tar.gz | tar xz -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/wasm-pack-v0.15.1-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"

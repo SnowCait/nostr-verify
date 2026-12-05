@@ -1,0 +1,19 @@
+{
+  "name": "nostr-verify-tests",
+  "private": true,
+  "scripts": {
+    "test": "tsc && npm run test:node && npm run test:deno && npm run test:browser",
+    "pretest": "node tests/prepare-package.ts",
+    "test:node": "node --test tests/consumer/*.node.test.ts",
+    "test:deno": "deno test --allow-read --node-modules-dir=manual --no-lock tests/consumer/*.node.test.ts",
+    "test:browser": "playwright test",
+    "test:install-browsers": "playwright install chromium firefox webkit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1",
+    "@types/node": "24.19.4",
+    "sirv-cli": "3.0.1",
+    "typescript": "6.0.3"
+  },
+  "type": "module"
+}

@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "target": "es2022",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "checkJs": true,
+    "types": ["node"]
+  },
+  "include": ["playwright.config.ts", "tests"]
+}

@@ -108,3 +108,6 @@ Node.js and Deno run the same `node:test` files. Playwright Test uses Chromium,
 Firefox, and WebKit to verify events in pages and module Workers, including
 both initialization modes and the WASM content type. Run `npm pack ./pkg` to
 create a tarball.
+
+After adding a workflow or changing a `uses` reference, run `gh actions-lock`
+and commit the updated `.github/workflows/actions.lock`.

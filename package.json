@@ -10,7 +10,7 @@
     "test:install-browsers": "playwright install chromium firefox webkit"
   },
   "devDependencies": {
-    "@playwright/test": "1.55.1",
+    "@playwright/test": "1.65.1",
     "@types/node": "24.19.4",
     "sirv-cli": "3.0.1",
     "typescript": "6.0.3"

@@ -94,20 +94,17 @@ well-formed UTF-16. Valid surrogate pairs and literal U+FFFD are accepted.
 
 ## Runtime compatibility
 
-The same package runs in Chromium, Firefox, WebKit, browser module Workers,
-Node.js, and Deno. The generated module requires WebAssembly, and verification
-uses `String.prototype.isWellFormed()`.
+The package requires Chrome 111+, Firefox 119+, Safari 16.4+, Node.js 20.0.0+,
+or Deno 1.32+. These version requirements are based on
+`String.prototype.isWellFormed()` and the features used by the shipped module,
+including WebAssembly reference types, bulk memory, sign extension, and
+saturating float-to-int conversions.
 
-| Runtime | Earliest version verified |
-| --- | --- |
-| Chromium | 140.0.7339.186 |
-| Firefox | 141.0 |
-| WebKit (Playwright) | 26.0 |
-| Node.js | 24.21.0 |
-| Deno | 2.9.6 |
+The Node.js example above uses `import.meta.resolve()`, available without a
+flag starting in Node.js 20.6.0.
 
-The browser versions above were verified in both a page and a module Worker
-using Playwright on macOS. Safari itself has yet to be tested.
+The Vite synchronous example also requires `Uint8Array.fromBase64()`
+(Chrome 140+, Firefox 133+, or Safari 18.2+).
 
 ## Development
 

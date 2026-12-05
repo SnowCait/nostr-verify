@@ -2,3 +2,6 @@
 /pkg/
 /target/
 /*.tgz
+/tests/consumer/node_modules/
+/test-results/
+/playwright-report/

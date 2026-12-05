@@ -1,5 +1,5 @@
 import init, { initSync, verify } from "./node_modules/@nostter/nostr-verify/nostr_verify.js";
-import { checkEvents } from "./verify.mjs";
+import { checkEvents } from "./verify.js";
 
 try {
   if (new URL(import.meta.url).searchParams.get("mode") === "sync") {

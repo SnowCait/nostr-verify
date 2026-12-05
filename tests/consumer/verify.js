@@ -1,7 +1,8 @@
-import inputs from "./inputs.mjs";
-import compatibility from "./compatibility.mjs";
+import inputs from "./inputs.js";
+import compatibility from "./compatibility.js";
 
 // Signed inputs and compatibility cases from the direct-conversion PoC.
+/** @param {(event: unknown) => boolean} verify */
 export function checkEvents(verify) {
   const accepted = [
     "valid", "minKind", "maxKind", "minTime", "maxSafeTime",

@@ -97,12 +97,14 @@ cargo fmt --check
 cargo clippy --locked --target wasm32-unknown-unknown -- -D warnings
 wasm-pack build --target web --release --scope nostter -- --locked
 npm ci
-npx playwright install chromium firefox webkit
+npm run test:install-browsers
 npm test
 ```
 
-On Linux, add `--with-deps` to the Playwright install command to install
-browser system dependencies. The tests pack `pkg/` and install the tarball
-in a temporary consumer project. They exercise the installed package in
-Node.js, Deno, and Playwright, including module Workers, and type-check the
-installed TypeScript declarations. Run `npm pack ./pkg` to create a tarball.
+On Linux, run `npm run test:install-browsers -- --with-deps` to install browser
+system dependencies. `npm test` packs `pkg/`, installs the tarball in
+`tests/consumer/`, and type-checks the tests and their use of the public API.
+Node.js and Deno run the same `node:test` files. Playwright Test uses Chromium,
+Firefox, and WebKit to verify events in pages and module Workers, including
+both initialization modes and the WASM content type. Run `npm pack ./pkg` to
+create a tarball.

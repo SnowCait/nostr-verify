@@ -33,5 +33,5 @@ jobs:
       - run: cargo clippy --locked --target wasm32-unknown-unknown -- -D warnings
       - run: wasm-pack build --target web --release --scope nostter -- --locked
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:install-browsers -- --with-deps
       - run: npm test

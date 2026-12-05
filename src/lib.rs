@@ -2,21 +2,7 @@ use nostr::event::Event;
 use wasm_bindgen::prelude::*;
 
 // Check JavaScript strings before conversion to Rust can replace lone surrogates with U+FFFD.
-#[wasm_bindgen(inline_js = r#"
-export function hasWellFormedText(event) {
-    if (event == null) return false;
-    const { content, tags } = event;
-    if (typeof content !== "string" || !content.isWellFormed() ||
-        !Array.isArray(tags)) return false;
-    for (const tag of tags) {
-        if (!Array.isArray(tag)) return false;
-        for (const value of tag) {
-            if (typeof value !== "string" || !value.isWellFormed()) return false;
-        }
-    }
-    return true;
-}
-"#)]
+#[wasm_bindgen(module = "/src/validation.js")]
 extern "C" {
     #[wasm_bindgen(js_name = hasWellFormedText)]
     fn has_well_formed_text(event: &JsValue) -> bool;

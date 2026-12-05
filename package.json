@@ -1,0 +1,11 @@
+{
+  "name": "nostr-verify-tests",
+  "private": true,
+  "scripts": {
+    "test": "node tests/package.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.55.1",
+    "typescript": "6.0.3"
+  }
+}

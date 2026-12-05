@@ -1,3 +1,5 @@
+// Test events were signed with the public test-only secret key "01".repeat(32).
+// Never use this key for a real account.
 export default {
   "valid": {
     "kind": 1,

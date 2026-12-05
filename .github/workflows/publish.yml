@@ -39,4 +39,4 @@ jobs:
               process.exitCode = 1;
             }
           '
-      - run: npm publish ./*.tgz --access public --registry https://registry.npmjs.org
+      - run: npm publish ./*.tgz --access public

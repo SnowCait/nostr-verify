@@ -27,7 +27,6 @@ relative to the JavaScript module.
 import init, { verify } from "@nostter/nostr-verify";
 
 await init();
-const event = JSON.parse(message);
 const valid = verify(event);
 ```
 
@@ -64,21 +63,12 @@ const valid = verify(event);
 <details>
 <summary>Vite</summary>
 
-Configure Vite to treat WASM files as assets:
-
-```ts
-// vite.config.ts
-import { defineConfig } from "vite";
-
-export default defineConfig({ assetsInclude: ["**/*.wasm"] });
-```
-
 The inline import embeds the WASM in JavaScript, so no separate WASM fetch is
 needed at runtime.
 
 ```ts
 import { initSync, verify } from "@nostter/nostr-verify";
-import wasmDataUrl from "@nostter/nostr-verify/nostr_verify_bg.wasm?inline";
+import wasmDataUrl from "@nostter/nostr-verify/nostr_verify_bg.wasm?url&inline";
 
 const wasmBytes = Uint8Array.fromBase64(wasmDataUrl.split(",")[1]);
 initSync({ module: wasmBytes });

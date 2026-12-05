@@ -29,6 +29,16 @@ const event = JSON.parse(message);
 const valid = verify(event);
 ```
 
+In a Vite project, import the WASM file as a URL and pass it to the
+initializer:
+
+```ts
+import init, { verify } from "@nostter/nostr-verify";
+import wasmUrl from "@nostter/nostr-verify/nostr_verify_bg.wasm?url";
+
+await init({ module_or_path: wasmUrl });
+```
+
 In a Node.js or Deno project with the package installed locally through npm,
 read the WASM file explicitly. Pass the bytes to the initializer.
 

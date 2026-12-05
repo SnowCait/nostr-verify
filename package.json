@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.55.1",
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.6",
     "sirv-cli": "3.0.1",
     "typescript": "6.0.3"
   },

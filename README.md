@@ -131,3 +131,28 @@ create a tarball.
 
 After adding a workflow or changing a `uses` reference, run `gh actions-lock`
 and commit the updated `.github/workflows/actions.lock`.
+
+### Benchmarks
+
+After building the release package and installing the npm dependencies and
+Playwright browsers as shown above, run:
+
+```sh
+npm run benchmark
+```
+
+The command installs the packed release into the test consumer and runs Node.js,
+Deno, Chromium, Firefox, and WebKit in sequence. Each verification sample calls
+`verify(event)` 1, 100, 1,000, or 10,000 times using the same short signed
+fixture. Tinybench reports the latency and throughput for each workload after
+warmup. One operation is an entire workload. The median events/s column
+multiplies Tinybench's unrounded median ops/s by the number of events per
+workload. Tinybench rounds the displayed ops/s to a whole number.
+
+WASM initialization measures `initSync` from preloaded bytes, including
+compilation and instantiation. Each sample uses a fresh copy of the JavaScript
+module. File reads, browser fetches, and module loading happen before timing.
+The output includes the WASM file size and the execution environment.
+
+In GitHub Actions, run **Benchmark** with **Run workflow**. The job summary
+contains the same tables and environment information as the local output.

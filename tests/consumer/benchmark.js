@@ -6,6 +6,13 @@ import inputs from "./inputs.js";
  * @param {ArrayBuffer | Uint8Array<ArrayBuffer>} wasmBytes
  */
 export async function benchmark(packageURL, wasmBytes) {
+  /** @type {string[]} */
+  const warnings = [];
+  /** @param {import("tinybench").BenchEvent<"warning">} event */
+  const recordWarning = ({ task, reason }) => {
+    warnings.push(`Timer warning (${reason}) for ${task.name}`);
+  };
+
   const initialization = new Bench({
     time: 0,
     iterations: 20,
@@ -13,6 +20,7 @@ export async function benchmark(packageURL, wasmBytes) {
     warmupIterations: 5,
     throws: true,
   });
+  initialization.addEventListener("warning", recordWarning);
 
   /** @type {typeof import("@nostter/nostr-verify")} */
   let fresh;
@@ -44,6 +52,7 @@ export async function benchmark(packageURL, wasmBytes) {
     warmupIterations: 3,
     throws: true,
   });
+  verification.addEventListener("warning", recordWarning);
   const counts = [1, 100, 1_000, 10_000];
   for (const count of counts) {
     verification.add(`verify × ${count}`, () => {
@@ -66,5 +75,5 @@ export async function benchmark(packageURL, wasmBytes) {
     };
   });
 
-  return { wasmBytes: wasmBytes.byteLength, rows: [...initialization.table(), ...rows] };
+  return { wasmBytes: wasmBytes.byteLength, rows: [...initialization.table(), ...rows], warnings };
 }

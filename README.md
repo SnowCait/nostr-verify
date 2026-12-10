@@ -148,9 +148,13 @@ fixture. Tinybench reports the latency and throughput for each workload after
 warmup. One operation is an entire workload. The median events/s column
 multiplies Tinybench's unrounded median ops/s by the number of events per
 workload. Tinybench rounds the displayed ops/s to a whole number.
-A zero median latency can occur when a workload is shorter than the browser's
-timer resolution. The average latency still provides a measurement across
-samples in that case.
+
+If Tinybench detects limited timer precision, the report lists the task and
+warning reason below the table. For example, `zero-dominated` means more than
+half of the samples had zero measured latency. Tinybench estimates throughput
+for those samples from the mean latency, so the table can still show a
+throughput value. These warnings are informational and require at least
+10 measured samples.
 
 WASM initialization measures `initSync` from preloaded bytes, including
 compilation and instantiation. Each sample uses a fresh copy of the JavaScript
@@ -158,4 +162,5 @@ module. File reads, browser fetches, and module loading happen before timing.
 The output includes the WASM file size and the execution environment.
 
 In GitHub Actions, run **Benchmark** with **Run workflow**. The job summary
-contains the same tables and environment information as the local output.
+contains the same tables, warnings, and environment information as the local
+output.

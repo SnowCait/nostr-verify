@@ -20,6 +20,9 @@ try {
   const result = await benchmark(entry.href, await readFile(wasm));
   console.log(`WASM: ${result.wasmBytes} bytes`);
   console.table(result.rows);
+  for (const warning of result.warnings) {
+    console.log(warning);
+  }
 } finally {
   await rm(staging, { recursive: true, force: true });
 }

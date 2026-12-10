@@ -148,6 +148,9 @@ fixture. Tinybench reports the latency and throughput for each workload after
 warmup. One operation is an entire workload. The median events/s column
 multiplies Tinybench's unrounded median ops/s by the number of events per
 workload. Tinybench rounds the displayed ops/s to a whole number.
+A zero median latency can occur when a workload is shorter than the browser's
+timer resolution. The average latency still provides a measurement across
+samples in that case.
 
 WASM initialization measures `initSync` from preloaded bytes, including
 compilation and instantiation. Each sample uses a fresh copy of the JavaScript
